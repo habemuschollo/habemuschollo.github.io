@@ -37,6 +37,7 @@ main { padding:0 1rem 3rem; }
 .filtros { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.6rem; align-items:center; }
 .chip, .tag, select { font:inherit; font-size:.85rem; padding:.3rem .75rem; border:1px solid var(--raya); border-radius:999px; background:var(--caja); color:var(--tinta); cursor:pointer; text-decoration:none; }
 select { margin-left:auto; }
+@media (max-width: 640px) { .barra .filtros { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; } .barra .filtros > * { flex:0 0 auto; } }
 .chip[aria-pressed="true"], .tag[aria-pressed="true"] { background:var(--navy); color:#fff; border-color:var(--navy); }
 @media (prefers-color-scheme: dark) { .chip[aria-pressed="true"], .tag[aria-pressed="true"] { background:var(--oro); color:var(--navy); border-color:var(--oro); } }
 .rejilla { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap:1.1rem; }
@@ -194,7 +195,7 @@ footer .chip { background:transparent; color:#fff; border-color:rgb(255 255 255 
 <footer><div class="dentro">
 <div><h3>🚦 Cómo elegimos</h3><p>El color sale de comparar el precio de hoy con su historial, no con el precio tachado. Cuando una oferta sube o se agota, sale de aquí y lo avisamos en el canal.</p></div>
 <div><h3>☕ Apóyanos</h3><p>¿Te hemos ahorrado algo? Invítanos a un café.</p><div class="filtros"><a class="chip" rel="noopener" target="_blank" href="https://paypal.me/em3ge89/0.25EUR">0,25 €</a><a class="chip" rel="noopener" target="_blank" href="https://paypal.me/em3ge89/0.5EUR">0,50 €</a><a class="chip" rel="noopener" target="_blank" href="https://paypal.me/em3ge89/1EUR">1 €</a><a class="chip" rel="noopener" target="_blank" href="https://paypal.me/em3ge89/2EUR">2 €</a><a class="chip" rel="noopener" target="_blank" href="https://paypal.me/em3ge89/5EUR">5 €</a><a class="chip" rel="noopener" target="_blank" href="https://paypal.me/em3ge89">Otra</a></div></div>
-<div><h3>ℹ️ Aviso</h3><p>Los precios pueden cambiar en cualquier momento. Historial de precios: Keepa.</p><p>Actualizado el 4 dic a las 16:04.</p></div>
+<div><h3>ℹ️ Aviso</h3><p>Los precios pueden cambiar en cualquier momento. Historial de precios: Keepa.</p><p>Actualizado el 4 dic a las 16:05.</p></div>
 </div></footer>
 <div class="aviso" id="aviso" role="status"></div>
 <script>

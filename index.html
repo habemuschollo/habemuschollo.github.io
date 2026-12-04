@@ -49,7 +49,11 @@ select { margin-left:auto; }
 .sello { position:absolute; top:.7rem; left:.7rem; background:#fff; color:var(--navy); font-weight:800; font-size:.78rem; letter-spacing:.03em; border-radius:999px; padding:.25rem .7rem; }
 .baja { position:absolute; top:.6rem; right:.7rem; background:var(--oro); color:var(--navy); font-weight:900; font-size:1.05rem; border-radius:10px; padding:.15rem .55rem; }
 .foto { display:block; width:100%; height:180px; object-fit:contain; background:#fff; border-radius:10px; }
-.sin-grafica { font-size:3rem; text-align:center; padding:.6rem 0; }
+.mezcla { display:flex; align-items:center; gap:.7rem; min-height:110px; }
+.mezcla .grafica { flex:1; min-width:0; }
+.dibujo { flex:0 0 auto; display:grid; place-items:center; width:86px; height:86px; border-radius:22px; background:#fff; font-size:3rem; box-shadow:0 6px 18px rgb(0 0 0 / .25); }
+.mezcla:not(:has(.grafica)) { justify-content:center; }
+.mezcla:not(:has(.grafica)) .dibujo { width:110px; height:110px; font-size:4rem; }
 .grafica { margin:0; }
 .grafica svg { display:block; width:100%; height:96px; }
 .grafica .linea polyline { fill:none; stroke:#fff; stroke-width:2; vector-effect:non-scaling-stroke; stroke-linejoin:round; }
@@ -111,14 +115,14 @@ footer .chip { background:transparent; color:#fff; border-color:rgb(255 255 255 
 <div class="visual">
 <span class="sello">🟢 VERDE · Compra</span>
 <span class="baja">−43 %</span>
-<figure class="grafica">
+<div class="mezcla"><span class="dibujo" aria-hidden="true">🧹</span><figure class="grafica">
 <svg viewBox="0 0 320 96" role="img" aria-label="Precio del último año: entre 69,99 € y 153,50 €. Hoy, 69,99 €." preserveAspectRatio="none">
 <line class="minimo" x1="8" y1="88.0" x2="312" y2="88.0"/>
 <g class="linea"><polyline points="8.0,8.0 31.4,8.0"/><polyline points="241.8,14.2 265.2,34.7 288.6,34.7 312.0,88.0"/></g>
 <circle class="hoy" cx="312.0" cy="88.0" r="5"/>
 </svg>
 <figcaption><span>Hace 3 meses</span><span>mín. 69,99 € · máx. 153,50 €</span><span>Hoy</span></figcaption>
-</figure>
+</figure></div>
 </div>
 <div class="cuerpo">
 <h2>VACTechPro Aspiradora inalámbrica F02 Lite</h2>
@@ -139,14 +143,14 @@ footer .chip { background:transparent; color:#fff; border-color:rgb(255 255 255 
 <div class="visual">
 <span class="sello">🟢 VERDE · Compra</span>
 <span class="baja">−29 %</span>
-<figure class="grafica">
+<div class="mezcla"><span class="dibujo" aria-hidden="true">🧵</span><figure class="grafica">
 <svg viewBox="0 0 320 96" role="img" aria-label="Precio del último año: entre 16,09 € y 22,99 €. Hoy, 16,09 €." preserveAspectRatio="none">
 <line class="minimo" x1="8" y1="88.0" x2="312" y2="88.0"/>
 <g class="linea"><polyline points="8.0,8.0 13.8,8.0 19.7,8.0 25.5,88.0"/><polyline points="43.1,8.0 48.9,8.0 54.8,8.0 60.6,8.0 66.5,8.0 72.3,8.0 78.2,8.0 84.0,8.0 89.8,61.3 95.7,8.0 101.5,8.0 107.4,8.0 113.2,8.0 119.1,8.0 124.9,8.0 130.8,8.0"/><polyline points="148.3,8.0 154.2,8.0 160.0,8.0 165.8,8.0 171.7,8.0 177.5,8.0 183.4,8.0 189.2,8.0 195.1,8.0 200.9,8.0 206.8,8.0 212.6,8.0 218.5,8.0 224.3,8.0"/><polyline points="236.0,8.0 241.8,8.0 247.7,8.0 253.5,8.0 259.4,8.0 265.2,8.0 271.1,8.0 276.9,8.0 282.8,8.0 288.6,8.0 294.5,8.0"/><circle class="punto" cx="312.0" cy="88.0" r="2"/></g>
 <circle class="hoy" cx="312.0" cy="88.0" r="5"/>
 </svg>
 <figcaption><span>Hace un año</span><span>mín. 16,09 € · máx. 22,99 €</span><span>Hoy</span></figcaption>
-</figure>
+</figure></div>
 </div>
 <div class="cuerpo">
 <h2>Cricut vinilo de transferencia térmica</h2>
@@ -167,14 +171,14 @@ footer .chip { background:transparent; color:#fff; border-color:rgb(255 255 255 
 <div class="visual">
 <span class="sello">🟢 VERDE · Compra</span>
 <span class="baja">−30 %</span>
-<figure class="grafica">
+<div class="mezcla"><span class="dibujo" aria-hidden="true">🧴</span><figure class="grafica">
 <svg viewBox="0 0 320 96" role="img" aria-label="Precio del último año: entre 45,00 € y 128,47 €. Hoy, 45,00 €." preserveAspectRatio="none">
 <line class="minimo" x1="8" y1="88.0" x2="312" y2="88.0"/>
 <g class="linea"><polyline points="8.0,8.0 23.2,8.0"/><polyline points="190.4,8.0 205.6,8.0 220.8,74.5 236.0,88.0 251.2,88.0 266.4,88.0 281.6,88.0 296.8,88.0 312.0,88.0"/></g>
 <circle class="hoy" cx="312.0" cy="88.0" r="5"/>
 </svg>
 <figcaption><span>Hace 5 meses</span><span>mín. 45,00 € · máx. 128,47 €</span><span>Hoy</span></figcaption>
-</figure>
+</figure></div>
 </div>
 <div class="cuerpo">
 <h2>Botella Stanley con pajita, 0,7 litros</h2>
@@ -195,7 +199,7 @@ footer .chip { background:transparent; color:#fff; border-color:rgb(255 255 255 
 <footer><div class="dentro">
 <div><h3>🚦 Cómo elegimos</h3><p>El color sale de comparar el precio de hoy con su historial, no con el precio tachado. Cuando una oferta sube o se agota, sale de aquí y lo avisamos en el canal.</p></div>
 <div><h3>☕ Apóyanos</h3><p>¿Te hemos ahorrado algo? Invítanos a un café.</p><div class="filtros"><a class="chip" rel="noopener" target="_blank" href="https://paypal.me/em3ge89/0.25EUR">0,25 €</a><a class="chip" rel="noopener" target="_blank" href="https://paypal.me/em3ge89/0.5EUR">0,50 €</a><a class="chip" rel="noopener" target="_blank" href="https://paypal.me/em3ge89/1EUR">1 €</a><a class="chip" rel="noopener" target="_blank" href="https://paypal.me/em3ge89/2EUR">2 €</a><a class="chip" rel="noopener" target="_blank" href="https://paypal.me/em3ge89/5EUR">5 €</a><a class="chip" rel="noopener" target="_blank" href="https://paypal.me/em3ge89">Otra</a></div></div>
-<div><h3>ℹ️ Aviso</h3><p>Los precios pueden cambiar en cualquier momento. Historial de precios: Keepa.</p><p>Actualizado el 4 dic a las 16:05.</p></div>
+<div><h3>ℹ️ Aviso</h3><p>Los precios pueden cambiar en cualquier momento. Historial de precios: Keepa.</p><p>Actualizado el 4 dic a las 16:26.</p></div>
 </div></footer>
 <div class="aviso" id="aviso" role="status"></div>
 <script>

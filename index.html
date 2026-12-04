@@ -4,105 +4,242 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Habemus Chollo · El semáforo de los precios.</title>
-<meta name="description" content="Ofertas de Amazon con semáforo: te decimos si un precio es bueno de verdad mirando su historial.">
-<meta property="og:title" content="Habemus Chollo">
-<meta property="og:description" content="El semáforo de los precios. Te decimos si un precio es bueno de verdad.">
+<meta name="description" content="Ofertas de Amazon con semáforo: miramos el historial de cada precio y te decimos si es bueno de verdad.">
+<meta property="og:title" content="Habemus Chollo · El semáforo de los precios.">
+<meta property="og:description" content="Te decimos si un precio es bueno de verdad. Cada oferta, con su historial.">
+<meta name="theme-color" content="#0f1b33">
 <link rel="icon" href="icono.png">
 <meta property="og:image" content="https://habemuschollo.github.io/icono.png">
 <style>
-:root { color-scheme: light dark; --fondo:#fafaf7; --tinta:#1c1b19; --suave:#6b6860; --caja:#fff; --raya:#e4e1d8; --acento:#c2410c; --sobre:#fff; }
-@media (prefers-color-scheme: dark) { :root { --fondo:#161513; --tinta:#f1efe9; --suave:#a8a49a; --caja:#201f1c; --raya:#34322d; --acento:#fb923c; --sobre:#161513; } }
-* { box-sizing: border-box; }
-body { margin:0; font:17px/1.5 system-ui, sans-serif; background:var(--fondo); color:var(--tinta); }
-main { max-width:42rem; margin:0 auto; padding:1.5rem 1rem 3rem; }
-h1 { font-size:1.9rem; margin:.5rem 0 .2rem; }
-.lema { color:var(--suave); margin-top:0; }
-article { background:var(--caja); border:1px solid var(--raya); border-left:6px solid var(--raya); border-radius:12px; padding:1rem 1.2rem; margin:1rem 0; }
-article.verde { border-left-color:#16a34a; }
-article.ambar { border-left-color:#eab308; }
-.luz { margin:0 0 .3rem; font-weight:700; font-size:.9rem; letter-spacing:.02em; }
-.leyenda { font-size:.92rem; }
-h2 { font-size:1.1rem; margin:0 0 .4rem; }
-.precio strong { font-size:1.5rem; }
-.suele { color:var(--suave); margin-left:.4rem; }
-.baja { color:var(--acento); font-weight:700; margin-left:.4rem; }
-.dato { margin:.2rem 0; }
-.botones { display:flex; flex-wrap:wrap; gap:.5rem; }
-.boton { display:inline-block; background:var(--acento); color:var(--sobre); padding:.55rem 1rem; border-radius:8px; text-decoration:none; font-weight:600; }
-.boton.claro { background:transparent; color:var(--tinta); border:1px solid var(--raya); }
-.buscador input { width:100%; font:inherit; padding:.6rem .8rem; border:1px solid var(--raya); border-radius:8px; background:var(--caja); color:var(--tinta); }
-.chips { display:flex; flex-wrap:wrap; gap:.4rem; margin:.6rem 0; }
-.chip { font:inherit; font-size:.85rem; padding:.25rem .7rem; border:1px solid var(--raya); border-radius:999px; background:var(--caja); color:var(--tinta); cursor:pointer; text-decoration:none; }
-.chip[aria-pressed="true"] { background:var(--acento); color:var(--sobre); border-color:var(--acento); }
-.tag { color:var(--acento); }
-.pie, footer { color:var(--suave); font-size:.85rem; }
-footer { border-top:1px solid var(--raya); margin-top:2rem; padding-top:1rem; }
+:root { color-scheme: light dark; --navy:#0f1b33; --navy2:#1a2b52; --oro:#e9b949; --fondo:#f3f4f8; --caja:#fff; --tinta:#141b2d; --suave:#5d6478; --raya:#e2e5ee;
+  --verde:#16a34a; --ambar:#d99a06; --sombra:0 1px 2px rgb(15 27 51 / .06), 0 8px 24px rgb(15 27 51 / .07); }
+@media (prefers-color-scheme: dark) { :root { --fondo:#0b1324; --caja:#131f3a; --tinta:#eef1f8; --suave:#a3abc0; --raya:#24345c; --sombra:none; } }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; font:16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--fondo); color:var(--tinta); }
+a { color:inherit; }
+.dentro { max-width:72rem; margin:0 auto; }
+.cab { background:var(--navy); color:#fff; }
+.cab .dentro { display:flex; align-items:center; gap:.8rem; padding:.8rem 1rem; }
+.cab img { width:44px; height:44px; border-radius:50%; }
+.marca { font-weight:800; font-size:1.15rem; letter-spacing:-.01em; }
+.marca small { display:block; font-weight:500; font-size:.8rem; color:var(--oro); }
+.cab .boton { margin-left:auto; flex:0 0 auto; }
+.portada { background:linear-gradient(180deg, var(--navy) 0%, var(--navy2) 100%); color:#fff; padding:2.2rem 1rem 3.2rem; }
+.portada h1 { font-size:clamp(1.7rem, 4.5vw, 2.6rem); line-height:1.15; margin:0 0 .6rem; letter-spacing:-.02em; }
+.portada h1 em { color:var(--oro); font-style:normal; }
+.portada p { color:#c9d2e8; max-width:40rem; margin:0 0 1.2rem; }
+.luces { display:flex; flex-wrap:wrap; gap:.5rem; }
+.luces span { background:rgb(255 255 255 / .08); border:1px solid rgb(255 255 255 / .14); border-radius:999px; padding:.3rem .8rem; font-size:.88rem; }
+main { padding:0 1rem 3rem; }
+.barra { position:sticky; top:0; z-index:5; background:var(--caja); box-shadow:var(--sombra); border:1px solid var(--raya); border-radius:16px; padding:.8rem; margin:-1.8rem 0 1.4rem; }
+.barra input { width:100%; font:inherit; font-size:1.02rem; padding:.7rem .9rem; border:1px solid var(--raya); border-radius:10px; background:var(--fondo); color:var(--tinta); }
+.filtros { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.6rem; align-items:center; }
+.chip, .tag, select { font:inherit; font-size:.85rem; padding:.3rem .75rem; border:1px solid var(--raya); border-radius:999px; background:var(--caja); color:var(--tinta); cursor:pointer; text-decoration:none; }
+select { margin-left:auto; }
+.chip[aria-pressed="true"], .tag[aria-pressed="true"] { background:var(--navy); color:#fff; border-color:var(--navy); }
+@media (prefers-color-scheme: dark) { .chip[aria-pressed="true"], .tag[aria-pressed="true"] { background:var(--oro); color:var(--navy); border-color:var(--oro); } }
+.rejilla { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap:1.1rem; }
+.ficha { background:var(--caja); border:1px solid var(--raya); border-radius:18px; overflow:hidden; box-shadow:var(--sombra); display:flex; flex-direction:column; scroll-margin-top:9rem; }
+.ficha:target { outline:3px solid var(--oro); }
+.visual { position:relative; background:linear-gradient(180deg, var(--navy) 0%, var(--navy2) 100%); padding:2.8rem .8rem .6rem; min-height:150px; }
+.ficha.verde .visual { border-bottom:5px solid var(--verde); }
+.ficha.ambar .visual { border-bottom:5px solid var(--ambar); }
+.sello { position:absolute; top:.7rem; left:.7rem; background:#fff; color:var(--navy); font-weight:800; font-size:.78rem; letter-spacing:.03em; border-radius:999px; padding:.25rem .7rem; }
+.baja { position:absolute; top:.6rem; right:.7rem; background:var(--oro); color:var(--navy); font-weight:900; font-size:1.05rem; border-radius:10px; padding:.15rem .55rem; }
+.foto { display:block; width:100%; height:180px; object-fit:contain; background:#fff; border-radius:10px; }
+.sin-grafica { font-size:3rem; text-align:center; padding:.6rem 0; }
+.grafica { margin:0; }
+.grafica svg { display:block; width:100%; height:96px; }
+.grafica .linea polyline { fill:none; stroke:#fff; stroke-width:2; vector-effect:non-scaling-stroke; stroke-linejoin:round; }
+.grafica .zona { fill:rgb(233 185 73 / .16); }
+.grafica .minimo { stroke:var(--oro); stroke-width:1; stroke-dasharray:4 4; vector-effect:non-scaling-stroke; }
+.grafica .hoy { fill:var(--oro); stroke:var(--navy); stroke-width:2; vector-effect:non-scaling-stroke; }
+.ficha.verde .grafica .hoy { fill:#4ade80; }
+.grafica figcaption { display:flex; justify-content:space-between; color:#aeb8d2; font-size:.72rem; margin-top:.2rem; }
+.cuerpo { padding:1rem 1.1rem 1.1rem; display:flex; flex-direction:column; gap:.45rem; flex:1; }
+h2 { font-size:1.05rem; line-height:1.3; margin:0; }
+.precio { margin:0; }
+.precio strong { font-size:1.7rem; letter-spacing:-.02em; }
+.precio span { color:var(--suave); margin-left:.35rem; font-size:.92rem; }
+.datos { list-style:none; margin:0; padding:0; font-size:.92rem; }
+.nota { margin:0; color:var(--suave); font-size:.9rem; }
+.tags { display:flex; flex-wrap:wrap; gap:.3rem; }
+.tag { font-size:.78rem; padding:.15rem .55rem; color:var(--suave); }
+.acciones { display:flex; gap:.45rem; margin-top:auto; padding-top:.4rem; }
+.boton { display:inline-flex; align-items:center; justify-content:center; gap:.3rem; font:inherit; font-weight:650; font-size:.92rem; padding:.6rem .9rem; border-radius:10px; border:1px solid var(--raya); background:var(--caja); color:var(--tinta); text-decoration:none; cursor:pointer; white-space:nowrap; }
+.boton.principal { background:var(--oro); border-color:var(--oro); color:var(--navy); flex:1; }
+.boton:hover { filter:brightness(.96); }
+.compartir { width:2.6rem; padding:.6rem 0; }
+.pie { color:var(--suave); font-size:.78rem; margin:0; }
+.vacio { text-align:center; color:var(--suave); background:var(--caja); border:1px dashed var(--raya); border-radius:18px; padding:2rem 1rem; margin-top:1rem; }
+footer { background:var(--navy); color:#c9d2e8; margin-top:3rem; padding:2rem 1rem; font-size:.9rem; }
+footer .dentro { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1.5rem; }
+footer h3 { color:#fff; font-size:1rem; margin:0 0 .4rem; }
+footer .chip { background:transparent; color:#fff; border-color:rgb(255 255 255 / .25); }
+.aviso { position:fixed; left:50%; bottom:1.2rem; transform:translateX(-50%); background:var(--navy); color:#fff; padding:.6rem 1rem; border-radius:10px; opacity:0; transition:opacity .2s; pointer-events:none; }
+.aviso.ver { opacity:1; }
+[hidden] { display:none !important; }
 </style>
 </head>
 <body>
-<main>
-<h1>Habemus Chollo</h1>
-<p class="lema">El semáforo de los precios.</p>
-<p class="leyenda">🟢 <strong>Verde, compra:</strong> su precio más bajo de siempre, o a un paso.<br>
-🟡 <strong>Ámbar, buen precio:</strong> baja de verdad, aunque alguna vez estuvo más barato.<br>
-🔴 <strong>Rojo, no piques:</strong> rebajas de cartel, que contamos en el canal.</p>
-<p><a class="boton" href="https://t.me/habemuschollo">📲 Recibe los chollos en Telegram</a></p>
-<div class="buscador"><input id="q" type="search" placeholder="Busca: freidora, sartén, aspiradora…" aria-label="Buscar"><div class="chips"></div><p id="nada" class="pie" hidden>Nada con eso ahora mismo. Únete al canal y te enteras cuando salga.</p></div>
-<article class="verde" data-buscar="vactechpro aspiradora inalámbrica f02 lite ">
-<p class="luz">🟢 Verde · Compra</p>
+<header class="cab"><div class="dentro">
+<img src="icono.png" alt="">
+<div class="marca">Habemus Chollo<small>El semáforo de los precios.</small></div>
+<a class="boton principal" href="https://t.me/habemuschollo" target="_blank" rel="noopener">📲 Únete en Telegram</a>
+</div></header>
+<section class="portada"><div class="dentro">
+<h1>¿Es buen precio <em>de verdad</em>?</h1>
+<p>Miramos el historial de precios de cada oferta de Amazon y le ponemos color. Sin rebajas de cartel: cada anuncio lleva su gráfica para que lo compruebes tú.</p>
+<div class="luces"><span>🟢 Verde: compra</span><span>🟡 Ámbar: buen precio</span><span>🔴 Rojo: no piques</span>
+<span>3 ofertas vigentes · 3 en verde</span></div>
+</div></section>
+<main><div class="dentro">
+<div class="barra">
+<input id="q" type="search" placeholder="¿Qué buscas? Freidora, sartén, aspiradora…" aria-label="Buscar">
+<div class="filtros">
+<button type="button" class="chip" id="solo-verdes" aria-pressed="false">🟢 Solo verdes</button>
+<button type="button" class="chip" data-tag="#almacenamiento">#almacenamiento</button><button type="button" class="chip" data-tag="#aspiracion">#aspiracion</button><button type="button" class="chip" data-tag="#aspiradoras">#aspiradoras</button><button type="button" class="chip" data-tag="#costura">#costura</button><button type="button" class="chip" data-tag="#frascos">#frascos</button><button type="button" class="chip" data-tag="#hojas">#hojas</button>
+<select id="orden" aria-label="Ordenar">
+<option value="nuevo">Más nuevos</option><option value="rebaja">Más rebaja</option><option value="precio">Más baratos</option>
+</select>
+</div>
+</div>
+<div class="rejilla"><article class="ficha verde" id="B0G2LTJ9ZR" data-buscar="vactechpro aspiradora inalambrica f02 lite #aspiracion #aspiradoras 4,3 estrellas con 1.081 opiniones; de lo mas vendido en hogar y cocina." data-color="verde"
+ data-nuevo="2026-12-03T20:31" data-rebaja="43" data-precio="69.99">
+<div class="visual">
+<span class="sello">🟢 VERDE · Compra</span>
+<span class="baja">−43 %</span>
+<figure class="grafica">
+<svg viewBox="0 0 320 96" role="img" aria-label="Precio del último año: entre 69,99 € y 153,50 €. Hoy, 69,99 €." preserveAspectRatio="none">
+<polygon class="zona" points="294.5,96 294.5,14.2 300.3,34.7 306.2,34.7 312.0,88.0 312.0,96"/><line class="minimo" x1="8" y1="88.0" x2="312" y2="88.0"/>
+<g class="linea"><polyline points="236.0,8.0 241.8,8.0"/><polyline points="294.5,14.2 300.3,34.7 306.2,34.7 312.0,88.0"/></g>
+<circle class="hoy" cx="312.0" cy="88.0" r="5"/>
+</svg>
+<figcaption><span>Hace un año</span><span>mín. 69,99 € · máx. 153,50 €</span><span>Hoy</span></figcaption>
+</figure>
+</div>
+<div class="cuerpo">
 <h2>VACTechPro Aspiradora inalámbrica F02 Lite</h2>
-<p class="precio"><strong>69,99 €</strong> <span class="suele">suele costar 123,23 €</span> <span class="baja">−43 %</span></p>
-<p class='dato'>📉 Su precio más bajo de siempre</p><p class='dato'>4,3 estrellas con 1.081 opiniones; de lo más vendido en Hogar y cocina.</p>
-<p class="botones"><a class="boton" rel="sponsored nofollow noopener" href="https://www.amazon.es/dp/B0G2LTJ9ZR">🛒 Ver en Amazon</a> <a class="boton claro" rel="nofollow noopener" href="https://keepa.com/#!product/9-B0G2LTJ9ZR">📈 Ver su historial</a></p>
-<p class="pie"> Precio visto el 3 dic a las 20:31; puede cambiar.</p>
+<p class="precio"><strong>69,99 €</strong> <span>suele costar 123,23 €</span></p>
+<ul class="datos"><li>📉 Su precio más bajo de siempre</li></ul>
+<p class="nota">4,3 estrellas con 1.081 opiniones; de lo más vendido en Hogar y cocina.</p>
+<div class="tags"><button type="button" class="tag" data-tag="#aspiracion">#aspiracion</button><button type="button" class="tag" data-tag="#aspiradoras">#aspiradoras</button></div>
+<div class="acciones">
+<a class="boton principal" rel="sponsored nofollow noopener" target="_blank" href="https://www.amazon.es/dp/B0G2LTJ9ZR">🛒 Ver en Amazon</a>
+<a class="boton" rel="nofollow noopener" target="_blank" href="https://keepa.com/#!product/9-B0G2LTJ9ZR" title="Gráfica completa en Keepa">📈 Historial</a>
+<button type="button" class="boton compartir" data-titulo="VACTechPro Aspiradora inalámbrica F02 Lite" aria-label="Compartir esta oferta">↗</button>
+</div>
+<p class="pie">Precio visto el 3 dic a las 20:31; puede cambiar.</p>
+</div>
 </article>
-<article class="verde" data-buscar="cricut vinilo de transferencia térmica ">
-<p class="luz">🟢 Verde · Compra</p>
+<article class="ficha verde" id="B0D96NBW22" data-buscar="cricut vinilo de transferencia termica #costura #hojas 4,6 estrellas con 4.737 opiniones; de lo mas vendido en hogar y cocina." data-color="verde"
+ data-nuevo="2026-12-03T20:31" data-rebaja="29" data-precio="16.09">
+<div class="visual">
+<span class="sello">🟢 VERDE · Compra</span>
+<span class="baja">−29 %</span>
+<figure class="grafica">
+<svg viewBox="0 0 320 96" role="img" aria-label="Precio del último año: entre 16,09 € y 22,99 €. Hoy, 16,09 €." preserveAspectRatio="none">
+<line class="minimo" x1="8" y1="88.0" x2="312" y2="88.0"/>
+<g class="linea"><polyline points="8.0,8.0 13.8,8.0 19.7,8.0 25.5,88.0"/><polyline points="43.1,8.0 48.9,8.0 54.8,8.0 60.6,8.0 66.5,8.0 72.3,8.0 78.2,8.0 84.0,8.0 89.8,61.3 95.7,8.0 101.5,8.0 107.4,8.0 113.2,8.0 119.1,8.0 124.9,8.0 130.8,8.0"/><polyline points="148.3,8.0 154.2,8.0 160.0,8.0 165.8,8.0 171.7,8.0 177.5,8.0 183.4,8.0 189.2,8.0 195.1,8.0 200.9,8.0 206.8,8.0 212.6,8.0 218.5,8.0 224.3,8.0"/><polyline points="236.0,8.0 241.8,8.0 247.7,8.0 253.5,8.0 259.4,8.0 265.2,8.0 271.1,8.0 276.9,8.0 282.8,8.0 288.6,8.0 294.5,8.0"/></g>
+<circle class="hoy" cx="312.0" cy="88.0" r="5"/>
+</svg>
+<figcaption><span>Hace un año</span><span>mín. 16,09 € · máx. 22,99 €</span><span>Hoy</span></figcaption>
+</figure>
+</div>
+<div class="cuerpo">
 <h2>Cricut vinilo de transferencia térmica</h2>
-<p class="precio"><strong>16,09 €</strong> <span class="suele">suele costar 22,72 €</span> <span class="baja">−29 %</span></p>
-<p class='dato'>📉 Su precio más bajo de siempre</p><p class='dato'>4,6 estrellas con 4.737 opiniones; de lo más vendido en Hogar y cocina.</p>
-<p class="botones"><a class="boton" rel="sponsored nofollow noopener" href="https://www.amazon.es/dp/B0D96NBW22">🛒 Ver en Amazon</a> <a class="boton claro" rel="nofollow noopener" href="https://keepa.com/#!product/9-B0D96NBW22">📈 Ver su historial</a></p>
-<p class="pie"> Precio visto el 3 dic a las 20:31; puede cambiar.</p>
+<p class="precio"><strong>16,09 €</strong> <span>suele costar 22,72 €</span></p>
+<ul class="datos"><li>📉 Su precio más bajo de siempre</li></ul>
+<p class="nota">4,6 estrellas con 4.737 opiniones; de lo más vendido en Hogar y cocina.</p>
+<div class="tags"><button type="button" class="tag" data-tag="#costura">#costura</button><button type="button" class="tag" data-tag="#hojas">#hojas</button></div>
+<div class="acciones">
+<a class="boton principal" rel="sponsored nofollow noopener" target="_blank" href="https://www.amazon.es/dp/B0D96NBW22">🛒 Ver en Amazon</a>
+<a class="boton" rel="nofollow noopener" target="_blank" href="https://keepa.com/#!product/9-B0D96NBW22" title="Gráfica completa en Keepa">📈 Historial</a>
+<button type="button" class="boton compartir" data-titulo="Cricut vinilo de transferencia térmica" aria-label="Compartir esta oferta">↗</button>
+</div>
+<p class="pie">Precio visto el 3 dic a las 20:31; puede cambiar.</p>
+</div>
 </article>
-<article class="verde" data-buscar="botella stanley con pajita, 0,7 litros ">
-<p class="luz">🟢 Verde · Compra</p>
+<article class="ficha verde" id="B0G2YVKF16" data-buscar="botella stanley con pajita, 0,7 litros #almacenamiento #frascos de las mas vendidas en hogar, con mas de 8.000 opiniones." data-color="verde"
+ data-nuevo="2026-12-03T20:13" data-rebaja="30" data-precio="45.00">
+<div class="visual">
+<span class="sello">🟢 VERDE · Compra</span>
+<span class="baja">−30 %</span>
+<figure class="grafica">
+<svg viewBox="0 0 320 96" role="img" aria-label="Precio del último año: entre 45,00 € y 128,47 €. Hoy, 45,00 €." preserveAspectRatio="none">
+<polygon class="zona" points="265.2,96 265.2,8.0 271.1,8.0 276.9,74.5 282.8,88.0 288.6,88.0 294.5,88.0 300.3,88.0 306.2,88.0 312.0,88.0 312.0,96"/><line class="minimo" x1="8" y1="88.0" x2="312" y2="88.0"/>
+<g class="linea"><polyline points="195.1,8.0 200.9,8.0"/><polyline points="265.2,8.0 271.1,8.0 276.9,74.5 282.8,88.0 288.6,88.0 294.5,88.0 300.3,88.0 306.2,88.0 312.0,88.0"/></g>
+<circle class="hoy" cx="312.0" cy="88.0" r="5"/>
+</svg>
+<figcaption><span>Hace un año</span><span>mín. 45,00 € · máx. 128,47 €</span><span>Hoy</span></figcaption>
+</figure>
+</div>
+<div class="cuerpo">
 <h2>Botella Stanley con pajita, 0,7 litros</h2>
-<p class="precio"><strong>45,00 €</strong> <span class="suele">suele costar 64,31 €</span> <span class="baja">−30 %</span></p>
-<p class='dato'>📉 Su precio más bajo de siempre</p><p class='dato'>De las más vendidas en hogar, con más de 8.000 opiniones.</p>
-<p class="botones"><a class="boton" rel="sponsored nofollow noopener" href="https://www.amazon.es/dp/B0G2YVKF16">🛒 Ver en Amazon</a> <a class="boton claro" rel="nofollow noopener" href="https://keepa.com/#!product/9-B0G2YVKF16">📈 Ver su historial</a></p>
-<p class="pie"> Precio visto el 3 dic a las 20:13; puede cambiar.</p>
-</article>
-<footer>
-<p>Cómo elegimos: el color sale de comparar el precio de ahora con su historial de precios, no con el precio tachado. Cada oferta lleva su historial para que lo compruebes. Cuando una oferta se acaba, sale de aquí y lo avisamos en el canal.</p>
-<p>☕ ¿Te hemos ahorrado algo? Si quieres, invítanos a un café: <a class="chip" rel="noopener" href="https://paypal.me/em3ge89/0.25EUR">0,25 €</a> <a class="chip" rel="noopener" href="https://paypal.me/em3ge89/0.5EUR">0,50 €</a> <a class="chip" rel="noopener" href="https://paypal.me/em3ge89/1EUR">1 €</a> <a class="chip" rel="noopener" href="https://paypal.me/em3ge89/2EUR">2 €</a> <a class="chip" rel="noopener" href="https://paypal.me/em3ge89/5EUR">5 €</a> <a class="chip" rel="noopener" href="https://paypal.me/em3ge89">Otra</a></p>
-
-<p>Página actualizada el 4 dic a las 15:35.</p>
-</footer>
-</main>
+<p class="precio"><strong>45,00 €</strong> <span>suele costar 64,31 €</span></p>
+<ul class="datos"><li>📉 Su precio más bajo de siempre</li></ul>
+<p class="nota">De las más vendidas en hogar, con más de 8.000 opiniones.</p>
+<div class="tags"><button type="button" class="tag" data-tag="#almacenamiento">#almacenamiento</button><button type="button" class="tag" data-tag="#frascos">#frascos</button></div>
+<div class="acciones">
+<a class="boton principal" rel="sponsored nofollow noopener" target="_blank" href="https://www.amazon.es/dp/B0G2YVKF16">🛒 Ver en Amazon</a>
+<a class="boton" rel="nofollow noopener" target="_blank" href="https://keepa.com/#!product/9-B0G2YVKF16" title="Gráfica completa en Keepa">📈 Historial</a>
+<button type="button" class="boton compartir" data-titulo="Botella Stanley con pajita, 0,7 litros" aria-label="Compartir esta oferta">↗</button>
+</div>
+<p class="pie">Precio visto el 3 dic a las 20:13; puede cambiar.</p>
+</div>
+</article></div>
+<div class="vacio" id="nada" hidden><p>🔎 Nada con eso ahora mismo.</p><p>En el canal te enteras en cuanto salga.</p></div>
+</div></main>
+<footer><div class="dentro">
+<div><h3>🚦 Cómo elegimos</h3><p>El color sale de comparar el precio de hoy con su historial, no con el precio tachado. Cuando una oferta sube o se agota, sale de aquí y lo avisamos en el canal.</p></div>
+<div><h3>☕ Apóyanos</h3><p>¿Te hemos ahorrado algo? Invítanos a un café.</p><div class="filtros"><a class="chip" rel="noopener" target="_blank" href="https://paypal.me/em3ge89/0.25EUR">0,25 €</a><a class="chip" rel="noopener" target="_blank" href="https://paypal.me/em3ge89/0.5EUR">0,50 €</a><a class="chip" rel="noopener" target="_blank" href="https://paypal.me/em3ge89/1EUR">1 €</a><a class="chip" rel="noopener" target="_blank" href="https://paypal.me/em3ge89/2EUR">2 €</a><a class="chip" rel="noopener" target="_blank" href="https://paypal.me/em3ge89/5EUR">5 €</a><a class="chip" rel="noopener" target="_blank" href="https://paypal.me/em3ge89">Otra</a></div></div>
+<div><h3>ℹ️ Aviso</h3><p>Los precios pueden cambiar en cualquier momento. Historial de precios: Keepa.</p><p>Actualizado el 4 dic a las 16:03.</p></div>
+</div></footer>
+<div class="aviso" id="aviso" role="status"></div>
 <script>
 (() => {
-  const q = document.getElementById("q");
-  if (!q) return;
-  const fichas = [...document.querySelectorAll("article")];
-  const chips = [...document.querySelectorAll(".chip[data-tag]")];
+  const rejilla = document.querySelector(".rejilla");
+  if (!rejilla) return;
+  const fichas = [...rejilla.querySelectorAll(".ficha")];
+  const q = document.getElementById("q"), orden = document.getElementById("orden");
+  const verdes = document.getElementById("solo-verdes"), nada = document.getElementById("nada");
   let tag = "";
-  const quitar = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const limpiar = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
   function filtrar() {
-    const texto = quitar(q.value.trim());
+    const palabras = limpiar(q.value).split(/\s+/).filter(Boolean);
+    const soloVerdes = verdes.getAttribute("aria-pressed") === "true";
     let vistas = 0;
     for (const f of fichas) {
-      const d = quitar(f.dataset.buscar);
-      const ok = (!texto || texto.split(/\s+/).every(p => d.includes(p))) && (!tag || d.includes(quitar(tag)));
-      f.hidden = !ok;
-      vistas += ok;
+      const d = f.dataset.buscar;
+      const ok = palabras.every(p => d.includes(p)) && (!tag || d.split(" ").includes(limpiar(tag)))
+        && (!soloVerdes || f.dataset.color === "verde");
+      f.hidden = !ok; vistas += ok;
     }
-    document.getElementById("nada").hidden = vistas > 0;
+    nada.hidden = vistas > 0;
+    document.querySelectorAll("[data-tag]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tag === tag));
+  }
+  function ordenar() {
+    const como = orden.value;
+    const clave = f => como === "rebaja" ? -f.dataset.rebaja : +f.dataset.precio;
+    const lista = [...fichas].sort((a, b) => como === "nuevo" ? b.dataset.nuevo.localeCompare(a.dataset.nuevo) : clave(a) - clave(b));
+    lista.forEach(f => rejilla.appendChild(f));
   }
   q.addEventListener("input", filtrar);
-  for (const c of chips) c.addEventListener("click", () => {
-    tag = tag === c.dataset.tag ? "" : c.dataset.tag;
-    chips.forEach(x => x.setAttribute("aria-pressed", x.dataset.tag === tag));
-    filtrar();
+  orden.addEventListener("change", ordenar);
+  verdes.addEventListener("click", () => { verdes.setAttribute("aria-pressed", verdes.getAttribute("aria-pressed") !== "true"); filtrar(); });
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest("[data-tag]");
+    if (b) { tag = tag === b.dataset.tag ? "" : b.dataset.tag; filtrar(); }
+  });
+  const aviso = document.getElementById("aviso");
+  function avisar(t) { aviso.textContent = t; aviso.classList.add("ver"); setTimeout(() => aviso.classList.remove("ver"), 1800); }
+  rejilla.addEventListener("click", async ev => {
+    const b = ev.target.closest(".compartir");
+    if (!b) return;
+    const url = location.origin + location.pathname + "#" + b.closest(".ficha").id;
+    if (navigator.share) { try { await navigator.share({ title: b.dataset.titulo, url }); } catch (_) {} return; }
+    try { await navigator.clipboard.writeText(url); avisar("Enlace copiado"); } catch (_) { prompt("Copia el enlace:", url); }
   });
 })();
 </script>

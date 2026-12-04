@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Habemus Chollo · El semáforo de los precios.</title>
+<meta name="description" content="Ofertas de Amazon con semáforo: te decimos si un precio es bueno de verdad mirando su historial.">
+<meta property="og:title" content="Habemus Chollo">
+<meta property="og:description" content="El semáforo de los precios. Te decimos si un precio es bueno de verdad.">
+<style>
+:root { color-scheme: light dark; --fondo:#fafaf7; --tinta:#1c1b19; --suave:#6b6860; --caja:#fff; --raya:#e4e1d8; --acento:#c2410c; --sobre:#fff; }
+@media (prefers-color-scheme: dark) { :root { --fondo:#161513; --tinta:#f1efe9; --suave:#a8a49a; --caja:#201f1c; --raya:#34322d; --acento:#fb923c; --sobre:#161513; } }
+* { box-sizing: border-box; }
+body { margin:0; font:17px/1.5 system-ui, sans-serif; background:var(--fondo); color:var(--tinta); }
+main { max-width:42rem; margin:0 auto; padding:1.5rem 1rem 3rem; }
+h1 { font-size:1.9rem; margin:.5rem 0 .2rem; }
+.lema { color:var(--suave); margin-top:0; }
+article { background:var(--caja); border:1px solid var(--raya); border-left:6px solid var(--raya); border-radius:12px; padding:1rem 1.2rem; margin:1rem 0; }
+article.verde { border-left-color:#16a34a; }
+article.ambar { border-left-color:#eab308; }
+.luz { margin:0 0 .3rem; font-weight:700; font-size:.9rem; letter-spacing:.02em; }
+.leyenda { font-size:.92rem; }
+h2 { font-size:1.1rem; margin:0 0 .4rem; }
+.precio strong { font-size:1.5rem; }
+.suele { color:var(--suave); margin-left:.4rem; }
+.baja { color:var(--acento); font-weight:700; margin-left:.4rem; }
+.dato { margin:.2rem 0; }
+.botones { display:flex; flex-wrap:wrap; gap:.5rem; }
+.boton { display:inline-block; background:var(--acento); color:var(--sobre); padding:.55rem 1rem; border-radius:8px; text-decoration:none; font-weight:600; }
+.boton.claro { background:transparent; color:var(--tinta); border:1px solid var(--raya); }
+.buscador input { width:100%; font:inherit; padding:.6rem .8rem; border:1px solid var(--raya); border-radius:8px; background:var(--caja); color:var(--tinta); }
+.chips { display:flex; flex-wrap:wrap; gap:.4rem; margin:.6rem 0; }
+.chip { font:inherit; font-size:.85rem; padding:.25rem .7rem; border:1px solid var(--raya); border-radius:999px; background:var(--caja); color:var(--tinta); cursor:pointer; text-decoration:none; }
+.chip[aria-pressed="true"] { background:var(--acento); color:var(--sobre); border-color:var(--acento); }
+.tag { color:var(--acento); }
+.pie, footer { color:var(--suave); font-size:.85rem; }
+footer { border-top:1px solid var(--raya); margin-top:2rem; padding-top:1rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>Habemus Chollo</h1>
+<p class="lema">El semáforo de los precios.</p>
+<p class="leyenda">🟢 <strong>Verde, compra:</strong> su precio más bajo de siempre, o a un paso.<br>
+🟡 <strong>Ámbar, buen precio:</strong> baja de verdad, aunque alguna vez estuvo más barato.<br>
+🔴 <strong>Rojo, no piques:</strong> rebajas de cartel, que contamos en el canal.</p>
+<p><a class="boton" href="https://t.me/habemuschollo">📲 Recibe los chollos en Telegram</a></p>
+<div class="buscador"><input id="q" type="search" placeholder="Busca: freidora, sartén, aspiradora…" aria-label="Buscar"><div class="chips"></div><p id="nada" class="pie" hidden>Nada con eso ahora mismo. Únete al canal y te enteras cuando salga.</p></div>
+<article class="verde" data-buscar="vactechpro aspiradora inalámbrica f02 lite ">
+<p class="luz">🟢 Verde · Compra</p>
+<h2>VACTechPro Aspiradora inalámbrica F02 Lite</h2>
+<p class="precio"><strong>69,99 €</strong> <span class="suele">suele costar 123,23 €</span> <span class="baja">−43 %</span></p>
+<p class='dato'>📉 Su precio más bajo de siempre</p><p class='dato'>4,3 estrellas con 1.081 opiniones; de lo más vendido en Hogar y cocina.</p>
+<p class="botones"><a class="boton" rel="sponsored nofollow noopener" href="https://www.amazon.es/dp/B0G2LTJ9ZR">🛒 Ver en Amazon</a> <a class="boton claro" rel="nofollow noopener" href="https://keepa.com/#!product/9-B0G2LTJ9ZR">📈 Ver su historial</a></p>
+<p class="pie"> Precio visto el 3 dic a las 20:31; puede cambiar.</p>
+</article>
+<article class="verde" data-buscar="cricut vinilo de transferencia térmica ">
+<p class="luz">🟢 Verde · Compra</p>
+<h2>Cricut vinilo de transferencia térmica</h2>
+<p class="precio"><strong>16,09 €</strong> <span class="suele">suele costar 22,72 €</span> <span class="baja">−29 %</span></p>
+<p class='dato'>📉 Su precio más bajo de siempre</p><p class='dato'>4,6 estrellas con 4.737 opiniones; de lo más vendido en Hogar y cocina.</p>
+<p class="botones"><a class="boton" rel="sponsored nofollow noopener" href="https://www.amazon.es/dp/B0D96NBW22">🛒 Ver en Amazon</a> <a class="boton claro" rel="nofollow noopener" href="https://keepa.com/#!product/9-B0D96NBW22">📈 Ver su historial</a></p>
+<p class="pie"> Precio visto el 3 dic a las 20:31; puede cambiar.</p>
+</article>
+<article class="verde" data-buscar="botella stanley con pajita, 0,7 litros ">
+<p class="luz">🟢 Verde · Compra</p>
+<h2>Botella Stanley con pajita, 0,7 litros</h2>
+<p class="precio"><strong>45,00 €</strong> <span class="suele">suele costar 64,31 €</span> <span class="baja">−30 %</span></p>
+<p class='dato'>📉 Su precio más bajo de siempre</p><p class='dato'>De las más vendidas en hogar, con más de 8.000 opiniones.</p>
+<p class="botones"><a class="boton" rel="sponsored nofollow noopener" href="https://www.amazon.es/dp/B0G2YVKF16">🛒 Ver en Amazon</a> <a class="boton claro" rel="nofollow noopener" href="https://keepa.com/#!product/9-B0G2YVKF16">📈 Ver su historial</a></p>
+<p class="pie"> Precio visto el 3 dic a las 20:13; puede cambiar.</p>
+</article>
+<footer>
+<p>Cómo elegimos: el color sale de comparar el precio de ahora con su historial de precios, no con el precio tachado. Cada oferta lleva su historial para que lo compruebes. Cuando una oferta se acaba, sale de aquí y lo avisamos en el canal.</p>
+<p>☕ ¿Te hemos ahorrado algo? Si quieres, invítanos a un café: <a class="chip" rel="noopener" href="https://paypal.me/em3ge89/0.25EUR">0,25 €</a> <a class="chip" rel="noopener" href="https://paypal.me/em3ge89/0.5EUR">0,50 €</a> <a class="chip" rel="noopener" href="https://paypal.me/em3ge89/1EUR">1 €</a> <a class="chip" rel="noopener" href="https://paypal.me/em3ge89/2EUR">2 €</a> <a class="chip" rel="noopener" href="https://paypal.me/em3ge89/5EUR">5 €</a> <a class="chip" rel="noopener" href="https://paypal.me/em3ge89">Otra</a></p>
+
+<p>Página actualizada el 4 dic a las 14:44.</p>
+</footer>
+</main>
+<script>
+(() => {
+  const q = document.getElementById("q");
+  if (!q) return;
+  const fichas = [...document.querySelectorAll("article")];
+  const chips = [...document.querySelectorAll(".chip[data-tag]")];
+  let tag = "";
+  const quitar = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  function filtrar() {
+    const texto = quitar(q.value.trim());
+    let vistas = 0;
+    for (const f of fichas) {
+      const d = quitar(f.dataset.buscar);
+      const ok = (!texto || texto.split(/\s+/).every(p => d.includes(p))) && (!tag || d.includes(quitar(tag)));
+      f.hidden = !ok;
+      vistas += ok;
+    }
+    document.getElementById("nada").hidden = vistas > 0;
+  }
+  q.addEventListener("input", filtrar);
+  for (const c of chips) c.addEventListener("click", () => {
+    tag = tag === c.dataset.tag ? "" : c.dataset.tag;
+    chips.forEach(x => x.setAttribute("aria-pressed", x.dataset.tag === tag));
+    filtrar();
+  });
+})();
+</script>
+</body>
+</html>

@@ -24,7 +24,7 @@ a { color:inherit; }
 .cab img { width:44px; height:44px; border-radius:50%; }
 .marca { font-weight:800; font-size:1.15rem; letter-spacing:-.01em; }
 .marca small { display:block; font-weight:500; font-size:.8rem; color:var(--oro); }
-.cab .boton { margin-left:auto; flex:0 0 auto; }
+.cab .boton.principal { margin-left:auto; flex:0 0 auto; }
 .portada { background:linear-gradient(180deg, var(--navy) 0%, var(--navy2) 100%); color:#fff; padding:2.2rem 1rem 3.2rem; }
 .portada h1 { font-size:clamp(1.7rem, 4.5vw, 2.6rem); line-height:1.15; margin:0 0 .6rem; letter-spacing:-.02em; }
 .portada h1 em { color:var(--oro); font-style:normal; }
@@ -52,7 +52,7 @@ select { margin-left:auto; }
 .grafica { margin:0; }
 .grafica svg { display:block; width:100%; height:96px; }
 .grafica .linea polyline { fill:none; stroke:#fff; stroke-width:2; vector-effect:non-scaling-stroke; stroke-linejoin:round; }
-.grafica .zona { fill:rgb(233 185 73 / .16); }
+.grafica .punto { fill:#fff; }
 .grafica .minimo { stroke:var(--oro); stroke-width:1; stroke-dasharray:4 4; vector-effect:non-scaling-stroke; }
 .grafica .hoy { fill:var(--oro); stroke:var(--navy); stroke-width:2; vector-effect:non-scaling-stroke; }
 .ficha.verde .grafica .hoy { fill:#4ade80; }
@@ -112,11 +112,11 @@ footer .chip { background:transparent; color:#fff; border-color:rgb(255 255 255 
 <span class="baja">−43 %</span>
 <figure class="grafica">
 <svg viewBox="0 0 320 96" role="img" aria-label="Precio del último año: entre 69,99 € y 153,50 €. Hoy, 69,99 €." preserveAspectRatio="none">
-<polygon class="zona" points="294.5,96 294.5,14.2 300.3,34.7 306.2,34.7 312.0,88.0 312.0,96"/><line class="minimo" x1="8" y1="88.0" x2="312" y2="88.0"/>
-<g class="linea"><polyline points="236.0,8.0 241.8,8.0"/><polyline points="294.5,14.2 300.3,34.7 306.2,34.7 312.0,88.0"/></g>
+<line class="minimo" x1="8" y1="88.0" x2="312" y2="88.0"/>
+<g class="linea"><polyline points="8.0,8.0 31.4,8.0"/><polyline points="241.8,14.2 265.2,34.7 288.6,34.7 312.0,88.0"/></g>
 <circle class="hoy" cx="312.0" cy="88.0" r="5"/>
 </svg>
-<figcaption><span>Hace un año</span><span>mín. 69,99 € · máx. 153,50 €</span><span>Hoy</span></figcaption>
+<figcaption><span>Hace 3 meses</span><span>mín. 69,99 € · máx. 153,50 €</span><span>Hoy</span></figcaption>
 </figure>
 </div>
 <div class="cuerpo">
@@ -141,7 +141,7 @@ footer .chip { background:transparent; color:#fff; border-color:rgb(255 255 255 
 <figure class="grafica">
 <svg viewBox="0 0 320 96" role="img" aria-label="Precio del último año: entre 16,09 € y 22,99 €. Hoy, 16,09 €." preserveAspectRatio="none">
 <line class="minimo" x1="8" y1="88.0" x2="312" y2="88.0"/>
-<g class="linea"><polyline points="8.0,8.0 13.8,8.0 19.7,8.0 25.5,88.0"/><polyline points="43.1,8.0 48.9,8.0 54.8,8.0 60.6,8.0 66.5,8.0 72.3,8.0 78.2,8.0 84.0,8.0 89.8,61.3 95.7,8.0 101.5,8.0 107.4,8.0 113.2,8.0 119.1,8.0 124.9,8.0 130.8,8.0"/><polyline points="148.3,8.0 154.2,8.0 160.0,8.0 165.8,8.0 171.7,8.0 177.5,8.0 183.4,8.0 189.2,8.0 195.1,8.0 200.9,8.0 206.8,8.0 212.6,8.0 218.5,8.0 224.3,8.0"/><polyline points="236.0,8.0 241.8,8.0 247.7,8.0 253.5,8.0 259.4,8.0 265.2,8.0 271.1,8.0 276.9,8.0 282.8,8.0 288.6,8.0 294.5,8.0"/></g>
+<g class="linea"><polyline points="8.0,8.0 13.8,8.0 19.7,8.0 25.5,88.0"/><polyline points="43.1,8.0 48.9,8.0 54.8,8.0 60.6,8.0 66.5,8.0 72.3,8.0 78.2,8.0 84.0,8.0 89.8,61.3 95.7,8.0 101.5,8.0 107.4,8.0 113.2,8.0 119.1,8.0 124.9,8.0 130.8,8.0"/><polyline points="148.3,8.0 154.2,8.0 160.0,8.0 165.8,8.0 171.7,8.0 177.5,8.0 183.4,8.0 189.2,8.0 195.1,8.0 200.9,8.0 206.8,8.0 212.6,8.0 218.5,8.0 224.3,8.0"/><polyline points="236.0,8.0 241.8,8.0 247.7,8.0 253.5,8.0 259.4,8.0 265.2,8.0 271.1,8.0 276.9,8.0 282.8,8.0 288.6,8.0 294.5,8.0"/><circle class="punto" cx="312.0" cy="88.0" r="2"/></g>
 <circle class="hoy" cx="312.0" cy="88.0" r="5"/>
 </svg>
 <figcaption><span>Hace un año</span><span>mín. 16,09 € · máx. 22,99 €</span><span>Hoy</span></figcaption>
@@ -168,11 +168,11 @@ footer .chip { background:transparent; color:#fff; border-color:rgb(255 255 255 
 <span class="baja">−30 %</span>
 <figure class="grafica">
 <svg viewBox="0 0 320 96" role="img" aria-label="Precio del último año: entre 45,00 € y 128,47 €. Hoy, 45,00 €." preserveAspectRatio="none">
-<polygon class="zona" points="265.2,96 265.2,8.0 271.1,8.0 276.9,74.5 282.8,88.0 288.6,88.0 294.5,88.0 300.3,88.0 306.2,88.0 312.0,88.0 312.0,96"/><line class="minimo" x1="8" y1="88.0" x2="312" y2="88.0"/>
-<g class="linea"><polyline points="195.1,8.0 200.9,8.0"/><polyline points="265.2,8.0 271.1,8.0 276.9,74.5 282.8,88.0 288.6,88.0 294.5,88.0 300.3,88.0 306.2,88.0 312.0,88.0"/></g>
+<line class="minimo" x1="8" y1="88.0" x2="312" y2="88.0"/>
+<g class="linea"><polyline points="8.0,8.0 23.2,8.0"/><polyline points="190.4,8.0 205.6,8.0 220.8,74.5 236.0,88.0 251.2,88.0 266.4,88.0 281.6,88.0 296.8,88.0 312.0,88.0"/></g>
 <circle class="hoy" cx="312.0" cy="88.0" r="5"/>
 </svg>
-<figcaption><span>Hace un año</span><span>mín. 45,00 € · máx. 128,47 €</span><span>Hoy</span></figcaption>
+<figcaption><span>Hace 5 meses</span><span>mín. 45,00 € · máx. 128,47 €</span><span>Hoy</span></figcaption>
 </figure>
 </div>
 <div class="cuerpo">
@@ -194,7 +194,7 @@ footer .chip { background:transparent; color:#fff; border-color:rgb(255 255 255 
 <footer><div class="dentro">
 <div><h3>🚦 Cómo elegimos</h3><p>El color sale de comparar el precio de hoy con su historial, no con el precio tachado. Cuando una oferta sube o se agota, sale de aquí y lo avisamos en el canal.</p></div>
 <div><h3>☕ Apóyanos</h3><p>¿Te hemos ahorrado algo? Invítanos a un café.</p><div class="filtros"><a class="chip" rel="noopener" target="_blank" href="https://paypal.me/em3ge89/0.25EUR">0,25 €</a><a class="chip" rel="noopener" target="_blank" href="https://paypal.me/em3ge89/0.5EUR">0,50 €</a><a class="chip" rel="noopener" target="_blank" href="https://paypal.me/em3ge89/1EUR">1 €</a><a class="chip" rel="noopener" target="_blank" href="https://paypal.me/em3ge89/2EUR">2 €</a><a class="chip" rel="noopener" target="_blank" href="https://paypal.me/em3ge89/5EUR">5 €</a><a class="chip" rel="noopener" target="_blank" href="https://paypal.me/em3ge89">Otra</a></div></div>
-<div><h3>ℹ️ Aviso</h3><p>Los precios pueden cambiar en cualquier momento. Historial de precios: Keepa.</p><p>Actualizado el 4 dic a las 16:03.</p></div>
+<div><h3>ℹ️ Aviso</h3><p>Los precios pueden cambiar en cualquier momento. Historial de precios: Keepa.</p><p>Actualizado el 4 dic a las 16:04.</p></div>
 </div></footer>
 <div class="aviso" id="aviso" role="status"></div>
 <script>
